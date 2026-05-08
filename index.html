@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0E0D0A" />
+    <title>Workout Tracker — Help &amp; Support</title>
+    <meta name="description" content="Help and support for Workout Tracker." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #0e0d0a;
+        --paper-raised: #181612;
+        --paper-pressed: #23201a;
+        --ink: #f4efe4;
+        --ink-secondary: #b8b0a0;
+        --ink-tertiary: #73695a;
+        --sulfur: #f2dd1f;
+        --hairline: rgba(244, 239, 228, 0.08);
+        --border: rgba(244, 239, 228, 0.1);
+        --border-strong: rgba(244, 239, 228, 0.2);
+
+        --serif: "Instrument Serif", "Times New Roman", Georgia, serif;
+        --sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          system-ui, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-weight: 500;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+      }
+
+      body {
+        min-height: 100dvh;
+        line-height: 1.5;
+        font-size: 16px;
+      }
+
+      a {
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-color: var(--sulfur);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        transition: color 120ms ease;
+      }
+      a:hover {
+        color: var(--sulfur);
+      }
+
+      .page {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: clamp(28px, 6vw, 56px) clamp(20px, 5vw, 32px) 80px;
+      }
+
+      .masthead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .masthead .mark {
+        font-family: var(--serif);
+        font-size: 22px;
+        letter-spacing: -0.3px;
+        line-height: 1;
+      }
+
+      .masthead .crumb {
+        font-family: var(--sans);
+        font-weight: 600;
+        font-size: 10.5px;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: var(--ink-tertiary);
+      }
+
+      .eyebrow {
+        font-family: var(--sans);
+        font-weight: 600;
+        font-size: 10.5px;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: var(--ink-tertiary);
+      }
+
+      .hero {
+        margin-top: 48px;
+      }
+
+      .hero .eyebrow {
+        margin-bottom: 14px;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(40px, 9vw, 64px);
+        line-height: 1.02;
+        letter-spacing: -0.8px;
+      }
+
+      .hero h1 em {
+        font-style: italic;
+        color: var(--ink-secondary);
+      }
+
+      .hero .deck {
+        margin: 18px 0 0;
+        max-width: 38ch;
+        font-size: 17px;
+        line-height: 1.55;
+        color: var(--ink-secondary);
+      }
+
+      .rule {
+        height: 1px;
+        background: var(--hairline);
+        margin: 40px 0;
+        border: 0;
+      }
+
+      section {
+        margin-top: 36px;
+      }
+
+      section h2 {
+        margin: 0 0 12px;
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: 28px;
+        letter-spacing: -0.4px;
+        line-height: 1.15;
+      }
+
+      section p {
+        margin: 0 0 14px;
+        color: var(--ink);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      section p.muted {
+        color: var(--ink-secondary);
+      }
+
+      .contact-card {
+        margin-top: 28px;
+        padding: 24px;
+        background: var(--paper-raised);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+      }
+
+      .contact-card .eyebrow {
+        margin-bottom: 10px;
+      }
+
+      .contact-card .email {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-top: 4px;
+        font-family: var(--mono);
+        font-weight: 500;
+        font-size: clamp(18px, 4.5vw, 22px);
+        color: var(--ink);
+        text-decoration: none;
+        word-break: break-all;
+      }
+
+      .contact-card .email::before {
+        content: "→";
+        color: var(--sulfur);
+        font-family: var(--sans);
+        font-weight: 700;
+        transform: translateY(-1px);
+      }
+
+      .contact-card .email:hover {
+        color: var(--sulfur);
+      }
+
+      .contact-card .note {
+        margin: 16px 0 0;
+        color: var(--ink-tertiary);
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+
+      .faq {
+        margin-top: 8px;
+      }
+
+      .faq details {
+        border-bottom: 1px solid var(--hairline);
+      }
+      .faq details:first-of-type {
+        border-top: 1px solid var(--hairline);
+      }
+
+      .faq summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 18px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-family: var(--sans);
+        font-weight: 600;
+        font-size: 16px;
+        color: var(--ink);
+      }
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq summary::after {
+        content: "+";
+        font-family: var(--sans);
+        font-weight: 500;
+        font-size: 22px;
+        color: var(--sulfur);
+        line-height: 1;
+        transition: transform 160ms ease;
+      }
+      .faq details[open] summary::after {
+        content: "−";
+      }
+
+      .faq .answer {
+        padding: 0 0 18px;
+        color: var(--ink-secondary);
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      .faq .answer p {
+        margin: 0 0 10px;
+      }
+      .faq .answer p:last-child {
+        margin-bottom: 0;
+      }
+
+      footer {
+        margin-top: 64px;
+        padding-top: 24px;
+        border-top: 1px solid var(--hairline);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-tertiary);
+        letter-spacing: 0.2px;
+      }
+
+      footer a {
+        color: var(--ink-tertiary);
+        text-decoration-color: var(--border-strong);
+      }
+      footer a:hover {
+        color: var(--sulfur);
+      }
+
+      @media (max-width: 480px) {
+        .masthead .crumb {
+          font-size: 9.5px;
+        }
+        .rule {
+          margin: 32px 0;
+        }
+        section {
+          margin-top: 28px;
+        }
+        .contact-card {
+          padding: 20px;
+          border-radius: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="masthead">
+        <div class="mark">Workout Tracker</div>
+        <div class="crumb">Help &amp; Support</div>
+      </header>
+
+      <section class="hero">
+        <div class="eyebrow">Support · v2.1</div>
+        <h1>Need a hand <em>with the app?</em></h1>
+        <p class="deck">
+          Email me. There's no support portal, no ticket queue — just one
+          inbox. I read everything.
+        </p>
+      </section>
+
+      <div class="contact-card">
+        <div class="eyebrow">Contact</div>
+        <a class="email" href="mailto:jackrubiralta@proton.me?subject=Workout%20Tracker%20%E2%80%94%20Help"
+          >jackrubiralta@proton.me</a
+        >
+        <p class="note">
+          Tell me what version you're on (Settings → About) and what you were
+          doing when something went wrong. Screenshots help.
+        </p>
+      </div>
+
+      <hr class="rule" />
+
+      <section class="faq">
+        <h2>Common questions</h2>
+
+        <details>
+          <summary>The rest timer didn't go off</summary>
+          <div class="answer">
+            <p>
+              Make sure notifications are enabled for Workout Tracker in iOS
+              Settings → Notifications, and that your ringer / silent switch
+              still allows haptics. The Live Activity in the Dynamic Island
+              keeps running even when the app is closed — if it isn't there,
+              relaunch the app and start a new set.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>The AI coach or food photo analysis isn't working</summary>
+          <div class="answer">
+            <p>
+              Both features call out to the internet. Check that you have a
+              connection, then try again. If it keeps failing, email me with
+              the time it happened so I can look into it.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How do I back up or move my data?</summary>
+          <div class="answer">
+            <p>
+              All your workouts, sets, body weight, and nutrition logs live on
+              your device. iCloud device backups capture them along with the
+              rest of your phone. There's no account system and no manual
+              export yet — if you need one, ask.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Something looks wrong / I have a feature request</summary>
+          <div class="answer">
+            <p>
+              Send it over. Every change in the app started as somebody
+              telling me what was annoying them.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <footer>
+        <span>© Jack Rubiralta</span>
+        <span><a href="../workout-tracker-privacy-policy-web/">Privacy policy</a></span>
+      </footer>
+    </main>
+  </body>
+</html>
